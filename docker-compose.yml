@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  postgres_db:
+    image: postgres:16 # Usamos la imagen oficial de PostgreSQL 16
+    container_name: evaluacion_db
+    environment:
+      # Define tus credenciales. ¡Cámbialas por algo seguro!
+      POSTGRES_USER: admin_eval
+      POSTGRES_PASSWORD: password_seguro_123
+      POSTGRES_DB: evaluacion_360_db
+    ports:
+      - "5432:5432" # Mapea el puerto de tu máquina al del contenedor
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
